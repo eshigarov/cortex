@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Три варианта дизайна · Стеновой двор</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #161616; color: #f4f4f4; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+  a { color: #ff832b; }
+  .wrap { max-width: 1500px; margin: 0 auto; padding: 28px 20px 60px; }
+  header { border-bottom: 1px solid #333; padding-bottom: 18px; margin-bottom: 26px; }
+  .kicker { font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: #8d8d8d; }
+  h1 { font-size: 30px; line-height: 1.15; margin: 8px 0 10px; font-weight: 600; letter-spacing: -0.02em; }
+  .lead { font-size: 13.5px; line-height: 1.55; color: #a8a8a8; max-width: 920px; margin: 0; }
+  .variant { margin: 34px 0 0; }
+  .vhead { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-bottom: 8px; }
+  .vtag { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 10.5px; letter-spacing: 0.1em; padding: 3px 7px; border: 1px solid #4d4d4d; color: #ffb37a; }
+  .vtitle { font-size: 19px; font-weight: 600; margin: 0; }
+  .vdesc { font-size: 12px; line-height: 1.55; color: #a8a8a8; margin: 0 0 12px; max-width: 920px; }
+  .vmeta { font-size: 10.5px; color: #8d8d8d; font-family: ui-monospace, Menlo, Consolas, monospace; }
+  .frame { border: 1px solid #333; background: #161616; }
+  iframe { display: block; width: 100%; height: 960px; border: 0; }
+  .foot { margin-top: 34px; font-size: 11px; color: #8d8d8d; border-top: 1px solid #333; padding-top: 14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">Прототип · рабочее место собственника</div>
+    <h1>Три варианта дизайна</h1>
+    <p class="lead">
+      Один продукт, одни данные — три дизайн-языка. Внутри блоков живой прототип: переключаются вкладки,
+      открываются почта, календарь и слоты доставки, работают «Потоки», «Онтология», «Граф связей», команда агентов и голосовой диалог. Первый вариант — новый базовый:
+      индустриальный, по мотивам IBM Carbon и Siemens iX.
+    </p>
+  </header>
+
+  <section class="variant">
+    <div class="vhead">
+      <span class="vtag">A · базовый</span>
+      <h2 class="vtitle">Индустриальный</h2>
+      <span class="vmeta">графит · сигнальный оранжевый · строгая сетка</span>
+    </div>
+    <p class="vdesc">
+      Нейтральный графит вместо тёплого коричневого, оранжевый только как сигнал, квадратные панели,
+      плотные заголовки и табличные цифры. Ощущение приборной панели, а не отчёта: хорошо держит
+      много данных и не устаёт за смену.
+    </p>
+    <div class="frame"><iframe src="./?look=base" title="Вариант A"></iframe></div>
+  </section>
+
+  <section class="variant">
+    <div class="vhead">
+      <span class="vtag">B · тёплый</span>
+      <h2 class="vtitle">Тёплый индустриальный</h2>
+      <span class="vmeta">песок · глина · янтарь</span>
+    </div>
+    <p class="vdesc">
+      Предыдущая версия: тёплый тёмный фон, янтарный акцент. Мягче и «человечнее»,
+      но на длинных таблицах и графиках коричневое начинает спорить с цветами данных.
+    </p>
+    <div class="frame"><iframe src="./?look=warm" title="Вариант B"></iframe></div>
+  </section>
+
+  <section class="variant">
+    <div class="vhead">
+      <span class="vtag">C · песочный</span>
+      <h2 class="vtitle">Песочный минимализм</h2>
+      <span class="vmeta">светлый фон · скругления · воздух</span>
+    </div>
+    <p class="vdesc">
+      Светлая тёплая тема для встреч и печати: белые карточки, скругления, терракота.
+      Меньше «приборной панели», больше отчётного документа.
+    </p>
+    <div class="frame"><iframe src="./?look=sand" title="Вариант C"></iframe></div>
+  </section>
+
+  <div class="foot">
+    Данные синтетические. Внутри: обзор, карта области, деньги, склад, клиенты, команда,
+    потоки (process mining на журнале 5 021 события), онтология, граф связей и ИИ-агент.
+    Открыть демо отдельно: <a href="./">основная страница</a>.
+  </div>
+</div>
+</body>
+</html>
