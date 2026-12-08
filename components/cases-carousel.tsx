@@ -81,11 +81,11 @@ export function CasesCarousel() {
         <div className="bg-[var(--color-paper)] p-7 md:p-9">
           <div className="eyebrow">{c.domain}</div>
           <h3 className="h3 mt-5 text-[24px] leading-tight">{c.problem}</h3>
-          <p className="mt-3 text-[13.5px] leading-relaxed text-[var(--color-mute)]">{c.scale}</p>
+          <p className="mt-3 text-[14px] leading-relaxed text-[var(--color-mute)]">{c.scale}</p>
         </div>
         <div className="bg-white p-7 md:p-9">
           <div className="eyebrow">решение</div>
-          <p className="mt-4 text-[17px] font-medium leading-snug">{c.solution}</p>
+          <p className="mt-4 text-[18px] font-medium leading-snug">{c.solution}</p>
           <div className="mt-6 border-t border-[var(--color-line)] pt-4">
             <div className="eyebrow mb-2">результат</div>
             <p className="text-[14px] leading-relaxed text-[var(--color-ink)]/80">{c.result}</p>
@@ -93,7 +93,7 @@ export function CasesCarousel() {
         </div>
       </div>
 
-      <div className="border-t border-[var(--color-line)] px-6 py-4 text-[12.5px] leading-relaxed text-[var(--color-mute)]">
+      <div className="border-t border-[var(--color-line)] px-6 py-4 text-[13px] leading-relaxed text-[var(--color-mute)]">
         Часть примеров, реализованные работы и типовые проекты. Названия компаний и систем
         не раскрываем: это условие работы с заказчиками.
       </div>

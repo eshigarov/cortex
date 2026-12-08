@@ -9,7 +9,7 @@ export function SiteFooter() {
           <div>
             <div className="flex items-center gap-2.5">
               <CortexMark size={26} className="text-[var(--color-ink)]" />
-              <span className="text-[19px] font-semibold tracking-[-0.04em]">Cortex</span>
+              <span className="text-[20px] font-semibold tracking-[-0.04em]">Cortex</span>
             </div>
             <p className="mt-3 max-w-[34ch] text-[14px] leading-relaxed text-[var(--color-mute)]">
               Ядро для ИИ-агентов: онтология, память, граф знаний, журнал решений.
@@ -20,10 +20,10 @@ export function SiteFooter() {
             <div className="eyebrow mb-3">Продукт</div>
             <ul className="space-y-2 text-[14px]">
               <li><Link href="/core" className="hover:underline">Cortex Core</Link></li>
-              <li><Link href="/core#platform" className="hover:underline">Как устроено</Link></li>
-              <li><Link href="/core#ontology" className="hover:underline">Онтология</Link></li>
+              <li><Link href="/solutions" className="hover:underline">Услуги</Link></li>
               <li><Link href="/scenarios" className="hover:underline">Сценарии</Link></li>
-              <li><Link href="/pilot" className="hover:underline">Пилот</Link></li>
+              <li><Link href="/pilot" className="hover:underline">Внедрение</Link></li>
+              <li><Link href="/glossary" className="hover:underline">Глоссарий</Link></li>
             </ul>
           </div>
 

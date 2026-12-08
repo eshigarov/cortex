@@ -1,223 +1,260 @@
 import Link from "next/link";
+import { CorePipeline } from "@/components/core-pipeline";
 
-import CoreFlow from "@/components/core-flow";
-
-const modules = [
+const components = [
   {
     n: "01",
     name: "Онтология",
-    value: "Компания описана как система, а не как папка с файлами",
-    text: "Документы и таблицы становятся сущностями: люди, проекты, оборудование, контрагенты. У каждой, тип, ключ и связи. Дубли склеиваются.",
+    tech: "RDF/OWL-совместимая модель, SHACL-валидация",
+    text: "Формальное описание домена: типы сущностей, обязательные атрибуты, допустимые связи и правила проверки. Задаётся один раз и переиспользуется всеми агентами и сценариями.",
+    gives: "единый язык данных вместо папок и таблиц",
   },
   {
     n: "02",
-    name: "Поиск и ответы",
-    value: "Ответ за секунды, со ссылкой на документ",
-    text: "Смысл, точные слова, окончания и названия работают вместе. Ответ всегда с цитатой и источником.",
+    name: "Граф знаний",
+    tech: "экземпляры онтологии, версионирование, провенанс",
+    text: "Конкретные объекты компании и связи между ними: оборудование, события, документы, люди. У каждого факта — источник и дата. Ответ строится обходом графа, а не поиском похожих слов.",
+    gives: "у каждого вывода есть путь по связям",
   },
   {
     n: "03",
-    name: "Память и журнал",
-    value: "Опыт остаётся в компании, решения можно повторить",
-    text: "Агент помнит задачу, свои действия и то, что известно компании. Каждый вывод пишется в журнал: вопрос, источники, цепочка.",
+    name: "Память",
+    tech: "рабочая, эпизодическая, семантическая",
+    text: "Рабочая память держит текущую задачу и ограничения, эпизодическая — что агент делал и с каким результатом, семантическая — устойчивые факты домена. Память привязана к сущностям, а не к диалогу.",
+    gives: "агент продолжает работу, а не начинает заново",
   },
   {
     n: "04",
-    name: "Агенты под роли",
-    value: "У директора, инженера и сотрудника свой инструмент",
-    text: "Один граф, разные рабочие места. Права наследуются от роли, доступ ограничен контуром.",
+    name: "Контур исполнения",
+    tech: "инструменты, мандаты, лимиты, аудит",
+    text: "Агент действует только через выданные инструменты и в пределах мандата: что читать, что менять, какие лимиты и когда остановиться. Права выдаются на задачу и не расширяются по ходу.",
+    gives: "действие в рамках прав и с откатом",
   },
   {
     n: "05",
-    name: "Карта знаний",
-    value: "Видно, как устроены знания компании",
-    text: "Интерактивный граф: узлы по типам, связи, досье на сущность. Помогает найти разрывы и точки зависимости.",
+    name: "Журнал решений",
+    tech: "трассировка: вопрос → источники → цепочка → действие",
+    text: "Каждый эпизод фиксируется целиком: версия онтологии и данных, использованные источники, шаги вывода, вызванные инструменты. Решение можно воспроизвести и объяснить проверяющему.",
+    gives: "решение можно объяснить и повторить",
   },
 ];
 
-const layers = [
-  { n: "01", title: "Онтология", text: "Сущности с типами и ключами. Дубли склеиваются, связи появляются сами." },
-  { n: "02", title: "Память", text: "Задача, действия агента и знания компании. Не начинает с нуля." },
-  { n: "03", title: "Связи", text: "Ответ находится обходом рёбер, а не совпадением слов." },
-  { n: "04", title: "Контур исполнения", text: "Инструменты, лимиты, остановка. Действие в рамках прав." },
-  { n: "05", title: "Отчётность", text: "Вопрос, источники, цепочка, версия. Решение можно повторить." },
+const entities = [
+  { type: "Оборудование", key: "asset_id", ex: "дробилка, пресс, экстрактор" },
+  { type: "Событие", key: "event_id", ex: "отказ, простой, ремонт" },
+  { type: "Показатель", key: "metric_id", ex: "наработка, MTBF, готовность" },
+  { type: "Документ", key: "doc_id", ex: "регламент, паспорт, ТЗ" },
+  { type: "Человек", key: "person_id", ex: "инженер, мастер, диспетчер" },
+  { type: "Организация", key: "org_id", ex: "заказчик, подрядчик, холдинг" },
+  { type: "Проект", key: "project_id", ex: "пилот, модернизация" },
+  { type: "Решение", key: "decision_id", ex: "замена, остановка, допуск" },
 ];
 
-const entities = [
-  { type: "Передел", key: "stage_id", ex: "БВР, ЭКС, АС, обогащение" },
-  { type: "Материал", key: "material_id", ex: "кварцит, скала, вскрыша, концентрат" },
-  { type: "Оборудование", key: "asset_id", ex: "экскаватор, самосвал, мельница" },
-  { type: "Проект", key: "project_id", ex: "сменное планирование" },
-  { type: "Человек", key: "person_id", ex: "РП, диспетчер, инженер" },
-  { type: "Организация", key: "org_id", ex: "заказчик, подрядчик, холдинг" },
-  { type: "Документ", key: "doc_id", ex: "ТЗ, регламент, письмо" },
-  { type: "Событие", key: "event_id", ex: "встреча, изменение плана" },
+const interfaces = [
+  ["REST / gRPC", "синхронные вызовы агентов и сервисов"],
+  ["MCP", "подключение инструментов и источников к агентам"],
+  ["SQL", "чтение витрин и выгрузок без изменения схемы"],
+  ["SPARQL / Cypher", "запросы по графу: связи, пути, агрегаты"],
+  ["Webhooks", "события изменений и уведомления в ваши системы"],
+  ["SSE / стриминг", "потоковая выдача ответа и шагов агента"],
+];
+
+const deploy = [
+  ["Контур", "on-prem, приватное облако или изолированный сегмент; внешних вызовов нет"],
+  ["Хранилище", "PostgreSQL + pgvector для сущностей и векторов; Neo4j опционально"],
+  ["Модели", "локальный inference или ваш API-шлюз; выбор на этапе пилота"],
+  ["Формат поставки", "контейнеры, helm-чарт, миграции и health-check"],
+  ["Доступ", "роли и мандаты на задачу, журнал действий, аудит доступа"],
 ];
 
 export default function CorePage() {
   return (
     <>
       <section className="border-b border-[var(--color-line)]">
-        <div className="wrap pb-24 pt-24 md:pb-32 md:pt-32">
-          <h1 className="display mt-5 max-w-[18ch]">Мозг компании в одном продукте</h1>
-          <p className="mt-8 max-w-[56ch] text-[16px] leading-relaxed text-[var(--color-ink)]/70">
-            Cortex Core связывает знания компании, сохраняет опыт и объясняет решения.
-            Пять модулей работают на одной модели данных.
+        <div className="wrap pb-12 pt-12 md:pb-16 md:pt-16">
+          <div className="eyebrow">продукт</div>
+          <h1 className="display mt-4 max-w-[20ch]">Слой знаний для ИИ-агентов</h1>
+          <p className="mt-6 max-w-[62ch] text-[16px] leading-relaxed text-[var(--color-ink)]/75">
+            Cortex Core — программное ядро, на котором ИИ-агенты работают с корпоративными
+            данными: онтология домена, граф знаний и фактов, память, контур исполнения и журнал решений.
+            Разворачивается в вашем контуре и использует системы, которые уже есть.
           </p>
-          <div className="mt-10 flex flex-wrap gap-3">
+          <div className="mt-8 flex flex-wrap gap-3">
             <Link href="/pilot" className="btn btn-primary">Обсудить пилот <span aria-hidden>→</span></Link>
-            <a href="#platform" className="btn btn-ghost">Как устроено</a>
+            <a href="#scheme" className="btn btn-ghost">Смотреть схему</a>
           </div>
-          <div className="mt-8 flex flex-wrap gap-5 font-mono text-[13px] text-[var(--color-mute)]">
+          <div className="mt-8 flex flex-wrap gap-5 font-mono text-[12px] text-[var(--color-mute)]">
             <a href="#scheme" className="hover:text-[var(--color-ink)]">схема</a>
-            <a href="#modules" className="hover:text-[var(--color-ink)]">модули</a>
-            <a href="#platform" className="hover:text-[var(--color-ink)]">платформа</a>
+            <a href="#components" className="hover:text-[var(--color-ink)]">компоненты</a>
             <a href="#ontology" className="hover:text-[var(--color-ink)]">онтология</a>
+            <a href="#interfaces" className="hover:text-[var(--color-ink)]">интерфейсы</a>
+            <a href="#deploy" className="hover:text-[var(--color-ink)]">развёртывание</a>
           </div>
         </div>
       </section>
 
-      <section id="scheme" className="border-b border-white/10 bg-[var(--color-ink)] text-[var(--color-paper)]">
-        <div className="wrap py-20 md:py-24">
+      <section id="scheme" className="border-y border-[var(--color-line)] bg-white/40">
+        <div className="wrap py-12 md:py-14">
           <div className="grid gap-6 md:grid-cols-[0.42fr_0.58fr] md:items-end">
-            <div>
-              <h2 className="h2 mt-4 max-w-[20ch]">Девять источников. Одна модель.</h2>
-            </div>
-            <p className="max-w-[62ch] text-[15px] leading-relaxed text-[var(--color-paper)]/65 md:pb-2">
-              Документы, таблицы, письма и системы описывают одни и те же объекты по-разному.
-              Онтология сводит их в одну модель, по которой агент находит ответ и объясняет его.
+            <h2 className="h2 mt-4 max-w-[22ch]">Что происходит между вопросом и ответом</h2>
+            <p className="max-w-[64ch] text-[15px] leading-relaxed text-[var(--color-mute)] md:pb-2">
+              Пять шагов: вопрос, сбор данных, связи в графе, проверка правил, ответ с записью в журнал.
+              Каждый шаг виден и объясним.
             </p>
           </div>
-          <CoreFlow className="mt-12" />
-        </div>
-      </section>
-
-      <section id="modules" className="wrap py-24">
-        <h2 className="h2 mt-4 max-w-[22ch]">Пять частей одного ядра</h2>
-        <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {modules.map((m) => (
-            <article key={m.n} className="card p-7">
-              <h3 className="h3 mt-5 text-[21px]">{m.name}</h3>
-              <p className="mt-2 text-[13.5px] font-medium text-[var(--color-ink)]/75">{m.value}</p>
-              <p className="mt-3 text-[13px] leading-relaxed text-[var(--color-mute)]">{m.text}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section id="platform" className="border-y border-[var(--color-line)] bg-white/40">
-        <div className="wrap py-24">
-          <h2 className="h2 mt-4 max-w-[22ch]">Пять слоёв, которые работают вместе</h2>
-          <div className="mt-14 space-y-10">
-            {layers.map((l) => (
-              <div key={l.n} className="grid gap-6 border-t border-[var(--color-ink)] pt-6 md:grid-cols-[0.3fr_0.7fr]">
-                <div>
-
-                  <h3 className="mt-2 text-[19px] font-semibold">{l.title}</h3>
-                </div>
-                <p className="max-w-[62ch] text-[14.5px] leading-relaxed text-[var(--color-ink)]/80">{l.text}</p>
-              </div>
-            ))}
-          </div>
-          <div className="mt-14 grid gap-px overflow-hidden border border-[var(--color-line)] bg-[var(--color-line)] sm:grid-cols-2 lg:grid-cols-4">
-            {[
-              ["Postgres + pgvector", "сущности и векторы"],
-              ["Четыре канала", "смысл, слова, окончания, названия"],
-              ["Один ранк", "слияние результатов"],
-              ["Локальная модель", "данные в контуре"],
-            ].map(([t, d]) => (
-              <div key={t} className="bg-[var(--color-paper)] p-5">
-                <div className="text-[14px] font-semibold">{t}</div>
-                <div className="mt-1 text-[12.5px] text-[var(--color-mute)]">{d}</div>
-              </div>
-            ))}
+          <div className="mt-6">
+            <CorePipeline />
           </div>
         </div>
       </section>
 
-      <section id="ontology" className="wrap py-24">
-        <h2 className="h2 mt-4 max-w-[22ch]">Как компания описывает себя</h2>
-        <p className="mt-6 max-w-[56ch] text-[15px] leading-relaxed text-[var(--color-ink)]/70">
-          Онтология, это система организации знаний. Рабочая модель: какие сущности есть в компании,
-          по какому ключу они склеиваются и как связаны между собой.
-        </p>
-
-        <div className="mt-12 grid gap-px overflow-hidden border border-[var(--color-line)] bg-[var(--color-line)] sm:grid-cols-2 lg:grid-cols-4">
-          {entities.map((e) => (
-            <article key={e.type} className="bg-[var(--color-paper)] p-5">
-              <h3 className="text-[16px] font-semibold">{e.type}</h3>
-              <div className="mt-1 font-mono text-[13px] text-[var(--color-acid-ink)]">{e.key}</div>
-              <p className="mt-2 text-[12px] leading-relaxed text-[var(--color-mute)]">{e.ex}</p>
-            </article>
-          ))}
-        </div>
-
-        <div className="mt-10 grid gap-6 md:grid-cols-[0.4fr_0.6fr]">
-          <div className="eyebrow">как собирается</div>
-          <p className="text-[14px] leading-relaxed text-[var(--color-ink)]/80">
-            Данные, сущности, ключи, связи. Спорные типы подтверждает человек, ошибки видны
-            как сироты и разрывы.
+      <section id="components" className="wrap py-12">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <div className="eyebrow">компоненты</div>
+            <h2 className="h2 mt-3 max-w-[24ch]">Пять частей одного ядра</h2>
+          </div>
+          <p className="max-w-[46ch] text-[13px] leading-relaxed text-[var(--color-mute)]">
+            Пять частей складываются в три слоя: знания (онтология и граф), память, действие (контур и журнал). Каждая часть имеет собственный интерфейс и может развиваться отдельно.
           </p>
         </div>
+
+        <div className="mt-8 grid gap-4 lg:grid-cols-2">
+          {components.map((m) => (
+            <article key={m.n} className="border border-[var(--color-line)] p-6">
+              <div className="flex items-baseline gap-3">
+                <span className="font-mono text-[11px] text-[var(--color-mute)]">{m.n}</span>
+                <h3 className="text-[18px] font-semibold">{m.name}</h3>
+              </div>
+              <div className="mt-1.5 font-mono text-[11px] uppercase tracking-wide text-[var(--color-acid-ink)]">{m.tech}</div>
+              <p className="mt-3 text-[14px] leading-relaxed text-[var(--color-ink)]/80">{m.text}</p>
+              <div className="mt-3 text-[12px] text-[var(--color-mute)]">→ {m.gives}</div>
+            </article>
+          ))}
+          <article className="panel-soft flex flex-col justify-center p-6">
+            <div className="text-[13px] font-semibold">Что получает бизнес</div>
+            <ul className="mt-2 space-y-1.5 text-[13px] leading-relaxed text-[var(--color-ink)]/80">
+              <li>· решение с источником, а не ответ «на слово»;</li>
+              <li>· одни и те же цифры в заявке, сводке и отчёте;</li>
+              <li>· опыт остаётся в системе, а не у ушедшего сотрудника;</li>
+              <li>· каждое действие воспроизводимо: кто, почему, когда проверили.</li>
+            </ul>
+          </article>
+        </div>
       </section>
 
-      <section className="wrap py-24">
-        <h2 className="h2 mt-4 max-w-[22ch]">Как собирается онтология</h2>
-        <div className="mt-12 grid gap-8 md:grid-cols-4">
+      <section id="ontology" className="wrap py-12">
+        <div className="eyebrow">онтология</div>
+        <h2 className="h2 mt-3 max-w-[22ch]">Модель домена, а не свалка файлов</h2>
+        <p className="mt-4 max-w-[62ch] text-[15px] leading-relaxed text-[var(--color-ink)]/75">
+          Восемь базовых типов закрывают большинство промышленных сценариев. Тип задаёт обязательные
+          поля и допустимые связи, поэтому в модель не попадают записи без ключа, владельца и источника.
+        </p>
+
+        <div className="mt-8 grid gap-px overflow-hidden border border-[var(--color-line)] bg-[var(--color-line)] sm:grid-cols-2 lg:grid-cols-4">
+          {entities.map((e) => (
+            <article key={e.type} className="bg-[var(--color-paper)] p-4">
+              <h3 className="text-[15px] font-semibold">{e.type}</h3>
+              <div className="mt-1 font-mono text-[12px] text-[var(--color-acid-ink)]">{e.key}</div>
+              <p className="mt-1.5 text-[12px] leading-relaxed text-[var(--color-mute)]">{e.ex}</p>
+            </article>
+          ))}
+        </div>
+
+        <div className="mt-8 grid gap-3 md:grid-cols-4">
           {[
-            ["01", "Источники", "Файлы, базы, выгрузки. Смотрим, что есть и в каком виде."],
-            ["02", "Сущности", "Выделяем людей, проекты, оборудование, контрагентов. Спорные типы подтверждает человек."],
-            ["03", "Ключи", "Определяем, по чему склеивать. Дубли сводятся в одну запись."],
-            ["04", "Связи", "Типизируем отношения. Видно, чего не хватает и где разрывы."],
+            ["01", "Разбор источников", "Схемы, ключи, справочники, качество данных."],
+            ["02", "Выделение сущностей", "Типы и атрибуты; спорные случаи подтверждает человек."],
+            ["03", "Склейка", "Дедупликация по ключам и правилам сопоставления."],
+            ["04", "Связи и проверка", "SHACL-валидация: сироты, разрывы, противоречия."],
           ].map(([n, t, d]) => (
-            <div key={n} className="border-t border-[var(--color-ink)] pt-5">
-              <h3 className="mt-3 text-[16px] font-semibold">{t}</h3>
-              <p className="mt-2 text-[13px] leading-relaxed text-[var(--color-mute)]">{d}</p>
+            <div key={n} className="border-t border-[var(--color-ink)] pt-4">
+              <div className="font-mono text-[11px] text-[var(--color-mute)]">{n}</div>
+              <h3 className="mt-2 text-[14px] font-semibold">{t}</h3>
+              <p className="mt-1.5 text-[12px] leading-relaxed text-[var(--color-mute)]">{d}</p>
             </div>
           ))}
         </div>
       </section>
 
-      <section className="border-y border-[var(--color-line)] bg-white/40">
-        <div className="wrap py-24">
-          <div className="border border-[var(--color-line)] p-7 md:p-9">
-            <div className="eyebrow">границы</div>
-            <h2 className="h3 mt-4">Чего Cortex Core не делает</h2>
-            <div className="mt-6 grid gap-5 sm:grid-cols-2">
-              {[
-                ["Не заменяет ERP и ECM", "Не пишет в ваши системы без интеграции и регламента."],
-                ["Не даёт юридической силы", "Ответ, основание для решения, а не сам документ."],
-                ["Не работает без доступа", "Если данных нет, ядро скажет, чего не хватает."],
-              ].map(([t, d]) => (
-                <div key={t} className="border-t border-[var(--color-line)] pt-4">
-                  <div className="text-[15px] font-semibold">{t}</div>
-                  <div className="mt-1.5 text-[13px] leading-relaxed text-[var(--color-mute)]">{d}</div>
+{/* СВОЙСТВА */}
+      <section className="wrap py-12">
+        <h2 className="h2 mt-4 max-w-[24ch]">Проверяемость, непрерывность, права</h2>
+        <p className="mt-4 max-w-[62ch] text-[15px] leading-relaxed text-[var(--color-mute)]">
+          Три свойства, которые отличают работу с ядром от поиска по документам. Не «лучше», другой уровень
+          ответственности за ответ.
+        </p>
+
+        <div className="mt-12 grid gap-10 md:grid-cols-3">
+          {[
+            {
+              t: "Проверяемость",
+              without: "Ответ приходит фрагментами: видно похожие абзацы, но не видно, как из них собран вывод.",
+              with: "Путь по связям и журнал: источники, цепочка, версия модели и данных. Вывод можно объяснить и повторить.",
+            },
+            {
+              t: "Непрерывность",
+              without: "Каждый запрос начинается с нуля: состояние задачи и прошлые действия агента не сохраняются.",
+              with: "Память трёх горизонтов и история решений по объекту: агент продолжает работу, а не переспрашивает.",
+            },
+            {
+              t: "Права",
+              without: "Доступ ограничивают на уровне документа или индекса, целиком.",
+              with: "Права на сущности и роли проверяются при обходе: агент видит только разрешённое и действует в мандате задачи.",
+            },
+          ].map((i) => (
+            <div key={i.t} className="border-t border-[var(--color-ink)] pt-5">
+              <h3 className="h3">{i.t}</h3>
+              <p className="mt-4 font-mono text-[12px] text-[var(--color-mute)]">без ядра</p>
+              <p className="mt-1.5 text-[14px] leading-relaxed text-[var(--color-mute)]">{i.without}</p>
+              <p className="mt-4 font-mono text-[12px] text-[var(--color-acid-ink)]">с ядром</p>
+              <p className="mt-1.5 text-[14px] leading-relaxed text-[var(--color-ink)]/85">{i.with}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section id="interfaces" className="border-y border-[var(--color-line)] bg-white/40">
+        <div className="wrap py-12">
+          <div className="grid gap-10 md:grid-cols-[0.4fr_0.6fr]">
+            <div>
+              <div className="eyebrow">архитектура и контур</div>
+              <h2 className="h2 mt-3 max-w-[18ch]">Встраивается в вашу архитектуру и работает в вашем контуре</h2>
+              <p className="mt-4 text-[14px] leading-relaxed text-[var(--color-mute)]">
+                Ядро не требует менять учётные системы: читает источники, отдаёт результат через стандартные интерфейсы, разворачивается в вашем контуре или приватном облаке.
+              </p>
+            </div>
+            <div className="grid gap-px overflow-hidden border border-[var(--color-line)] bg-[var(--color-line)] sm:grid-cols-2">
+              {interfaces.map(([t, d]) => (
+                <div key={t} className="bg-[var(--color-surface)] p-4">
+                  <div className="font-mono text-[12px] font-semibold">{t}</div>
+                  <div className="mt-1 text-[12px] leading-relaxed text-[var(--color-mute)]">{d}</div>
                 </div>
               ))}
             </div>
           </div>
+
+          <div className="mt-8 flex flex-wrap gap-2 text-[12px] text-[var(--color-mute)]">
+            {["ERP", "MES", "ECM", "1С", "SQL", "файловые хранилища", "SCADA", "почта"].map((x) => (
+              <span key={x} className="border border-[var(--color-line)] px-2.5 py-1">{x}</span>
+            ))}
+          </div>
+        <div className="mt-8 grid gap-px overflow-hidden border border-[var(--color-line)] bg-[var(--color-line)] md:grid-cols-2 lg:grid-cols-5">
+          {deploy.map(([t, d]) => (
+            <div key={t} className="bg-[var(--color-paper)] p-4">
+              <div className="text-[13px] font-semibold">{t}</div>
+              <div className="mt-1.5 text-[12px] leading-relaxed text-[var(--color-mute)]">{d}</div>
+            </div>
+          ))}
+        </div>
         </div>
       </section>
 
-      <section className="wrap py-24">
-        <div className="grid gap-10 md:grid-cols-[0.34fr_0.66fr]">
-          <div>
-          </div>
-          <div>
-            <h2 className="h2 max-w-[24ch]">Работает с тем, что у вас уже есть</h2>
-            <p className="mt-6 max-w-[62ch] text-[15px] leading-relaxed text-[var(--color-ink)]/80">
-              Практически с любым корпоративным ПО и базами данных: ERP, MES, ECM, 1С,
-              файловые хранилища, SQL. Подключение, через штатные интерфейсы или выгрузки.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section className="wrap py-24">
+      <section className="wrap pb-12">
         <div className="flex flex-wrap items-center justify-between gap-6 border border-[var(--color-ink)] p-8">
           <div>
-            <h2 className="h3">Показать на вашем корпусе</h2>
-            <p className="mt-2 text-[14px] text-[var(--color-mute)]">Десять вопросов, журнал решений.</p>
+            <h2 className="h3">Показать на ваших данных</h2>
+            <p className="mt-2 text-[14px] text-[var(--color-mute)]">Опишите вашу ситуацию и желаемый уровень автоматизации — покажем прототип, обсудим пилот.</p>
           </div>
           <Link href="/pilot" className="btn btn-primary">Обсудить пилот</Link>
         </div>

@@ -1,54 +1,71 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: "Компания Cortex: опыт в промышленности и бизнесе",
+  description:
+    "Практика в промышленности, закупках, логистике и финансах. Команда аналитиков, консультантов и разработчиков, которая ведёт проект от данных до работающего контура.",
+};
+
+const experience = [
+  ["Производство и ТОиР", "простои, регламенты, ремонты, ЗИП, диспетчеризация"],
+  ["Закупки и снабжение", "заявки, КП, договоры, поставки, категории"],
+  ["Логистика и склад", "остатки, отгрузки, слоты, перевозчики"],
+  ["Финансы и управление", "маржа, кассовый разрыв, дебиторка, план-факт"],
+];
+
+const team = [
+  {
+    t: "Аналитики",
+    d: "Разбирают данные и процессы: что где лежит, как считается на самом деле, где расходятся отчёт и реальность. Собирают онтологию домена.",
+  },
+  {
+    t: "Консультанты",
+    d: "Работают с владельцами процессов. Формулируют правила, ограничения и критерии результата — то, по чему потом принимается решение.",
+  },
+  {
+    t: "Разработчики",
+    d: "Ядро, граф, интеграции, агенты и развёртывание в контуре заказчика. Отвечают за то, чтобы модель работала на ваших данных, а не в демо.",
+  },
+];
 
 export default function AboutPage() {
   return (
     <>
       <section className="border-b border-[var(--color-line)]">
-        <div className="wrap pb-24 pt-24 md:pb-36 md:pt-36">
-          <h1 className="display mt-5 max-w-[17ch]">Мы строим основание доверять</h1>
-          <p className="mt-8 max-w-[56ch] text-[16px] leading-relaxed text-[var(--color-ink)]/70">
-            Cortex вырос из практики: работа с данными промышленных предприятий, разбор legacy-систем,
-            проверка гипотез на живых корпусах. Мы не верим в ИИ, который всё умеет.
-            Мы верим в систему, которая помнит, связывает и отчитывается.
+        <div className="wrap pb-12 pt-12 md:pb-16 md:pt-20">
+          <h1 className="display mt-5 max-w-[17ch]">Мы делаем решения проверяемыми</h1>
+          <p className="mt-8 max-w-[60ch] text-[16px] leading-relaxed text-[var(--color-ink)]/70">
+            Cortex вырос из практики: данные промышленных предприятий, разбор legacy-систем, проверка
+            гипотез на живых корпусах. Мы не верим в ИИ, который «всё умеет». Мы строим мозг компании —
+            систему, которая помнит, связывает и отчитывается.
           </p>
         </div>
       </section>
 
-      <section className="wrap py-24">
-        <div className="grid gap-16 md:grid-cols-[0.34fr_0.66fr]">
+      <section className="wrap py-12 md:py-14">
+        <div className="grid gap-10 md:grid-cols-[0.38fr_0.62fr]">
           <div>
+            <div className="eyebrow">опыт</div>
+            <h2 className="h2 mt-3 max-w-[18ch]">Бизнес и промышленность, а не только технологии</h2>
           </div>
-          <div className="space-y-10">
-            {[
-              ["Сначала факт, потом вывод", "Любое утверждение в ответе имеет источник. Нет источника, нет утверждения."],
-              ["Данные остаются у заказчика", "Локальная модель, закрытый контур, без внешних вызовов с корпусом."],
-              ["Отчётность как продукт", "Журнал решений не побочный лог, а то, что делает ИИ допустимым к работе."],
-            ].map(([t, d]) => (
-              <div key={t} className="border-t border-[var(--color-line)] pt-5">
-                <h2 className="text-[19px] font-semibold tracking-[-0.02em]">{t}</h2>
-                <p className="mt-2 max-w-[60ch] text-[14px] leading-relaxed text-[var(--color-mute)]">{d}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+          <div>
+            <p className="max-w-[62ch] text-[16px] leading-relaxed text-[var(--color-ink)]/80">
+              Мы работали по обе стороны стола: на предприятиях и в дистрибуции, в закупках и логистике,
+              во внедрениях и в разборе того, что осталось после них. Знаем, как выглядит процесс, когда
+              учётная система формально есть, а решения всё равно принимаются в почте и в голове
+              у главного инженера.
+            </p>
+            <p className="mt-4 max-w-[62ch] text-[15px] leading-relaxed text-[var(--color-mute)]">
+              Поэтому начинаем не с модели, а с вопроса: где теряются часы и деньги и что должно
+              измениться, чтобы это перестало повторяться.
+            </p>
 
-      <section className="border-y border-[var(--color-line)] bg-white/40">
-        <div className="wrap py-24">
-          <div className="grid gap-16 md:grid-cols-[0.4fr_0.6fr]">
-            <div>
-              <h2 className="h2 mt-4">Без презентаций вместо результата</h2>
-            </div>
-            <div className="space-y-5">
-              {[
-                "Начинаем с данных заказчика, а не с демо.",
-                "Фиксируем критерии эффекта до старта пилота.",
-                "Показываем замеры, а не обещания.",
-                "Если не сходится, говорим об этом первыми.",
-              ].map((t) => (
-                <div key={t} className="flex items-start gap-3 border-t border-[var(--color-line)] pt-4">
-                  <span className="mt-[8px] h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-acid)]" />
-                  <span className="text-[14.5px] leading-relaxed text-[var(--color-ink)]/85">{t}</span>
+            <div className="mt-8 grid gap-px border border-[var(--color-line)] bg-[var(--color-line)] sm:grid-cols-2">
+              {experience.map(([t, d]) => (
+                <div key={t} className="bg-[var(--color-surface)] p-4">
+                  <div className="text-[14px] font-semibold">{t}</div>
+                  <div className="mt-1 text-[13px] leading-relaxed text-[var(--color-mute)]">{d}</div>
                 </div>
               ))}
             </div>
@@ -56,7 +73,32 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="wrap py-24">
+      <section className="border-y border-[var(--color-line)] bg-white/40">
+        <div className="wrap py-12 md:py-14">
+          <div className="grid gap-10 md:grid-cols-[0.38fr_0.62fr]">
+            <div>
+              <div className="eyebrow">команда</div>
+              <h2 className="h2 mt-3 max-w-[16ch]">Аналитики, консультанты, разработчики</h2>
+            </div>
+            <div>
+              <p className="max-w-[60ch] text-[16px] leading-relaxed text-[var(--color-ink)]/80">
+                Не «отдел внедрения» и не подрядчик, который уходит после акта. Одна команда ведёт
+                проект от первого разговора о данных до работающего контура.
+              </p>
+              <div className="mt-8 grid gap-6 sm:grid-cols-3">
+                {team.map((m) => (
+                  <div key={m.t} className="border-t border-[var(--color-line)] pt-4">
+                    <div className="text-[15px] font-semibold">{m.t}</div>
+                    <p className="mt-2 text-[13px] leading-relaxed text-[var(--color-mute)]">{m.d}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="wrap py-12">
         <div className="flex flex-wrap items-center justify-between gap-6 border border-[var(--color-ink)] p-8">
           <div>
             <h2 className="h3">Познакомиться ближе</h2>

@@ -598,7 +598,7 @@ export default function AnswerPath() {
           {current.relation && (
             <span className="font-mono text-[12px] " style={{ color: T.accent }}>{current.relation}</span>
           )}
-          <span className="text-[13.5px]" style={{ color: T.dim }}>{current.caption}</span>
+          <span className="text-[14px]" style={{ color: T.dim }}>{current.caption}</span>
         </div>
 
         <div className="mt-2 flex flex-wrap items-center gap-1.5">

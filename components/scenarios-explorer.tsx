@@ -3,16 +3,31 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { SCENARIOS } from "./scenarios-data";
-import { ANIM } from "./scenario-anim-data";
-import ScenarioTree from "./scenario-tree";
+import ScenarioGraph from "./scenario-graph";
 
-const DIRECTIONS = ["Производство", "Документы", "Финансы", "Инженерия", "Продажи"];
-const SECTORS = Array.from(new Set(SCENARIOS.map((s) => s.sector)));
+const DIRECTIONS = ["Производство и ТОиР", "Документы и право", "Финансы и риск", "Инженерия", "Продажи и закупки", "Люди"];
+const SECTORS = Array.from(new Set(SCENARIOS.map((s) => s.sector))).sort((a, b) =>
+  a === "Кросс-отраслевой" ? 1 : b === "Кросс-отраслевой" ? -1 : a.localeCompare(b, "ru"),
+);
 
 export default function ScenariosExplorer() {
   const [sectors, setSectors] = useState<string[]>([]);
   const [dirs, setDirs] = useState<string[]>([]);
   const [open, setOpen] = useState<number | null>(null);
+
+  // Deep link: /scenarios/?s=s10 opens the tenth scenario
+  useEffect(() => {
+    const raw = new URLSearchParams(window.location.search).get("s");
+    const idx = raw ? Number(raw.replace(/^s/, "")) - 1 : NaN;
+    if (Number.isInteger(idx) && idx >= 0 && idx < SCENARIOS.length) setOpen(idx);
+  }, []);
+
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    if (open === null) url.searchParams.delete("s");
+    else url.searchParams.set("s", "s" + (open + 1));
+    window.history.replaceState({}, "", url.toString());
+  }, [open]);
 
   useEffect(() => {
     if (open === null) return;
@@ -27,9 +42,11 @@ export default function ScenariosExplorer() {
 
   const list = useMemo(
     () =>
-      SCENARIOS.map((s, i) => ({ s, i })).filter(
-        ({ s }) => (sectors.length === 0 || sectors.includes(s.sector)) && (dirs.length === 0 || dirs.includes(s.direction)),
-      ),
+      SCENARIOS.map((s, i) => ({ s, i }))
+        .filter(
+          ({ s }) => (sectors.length === 0 || sectors.includes(s.sector)) && (dirs.length === 0 || dirs.includes(s.direction)),
+        )
+        .sort((a, b) => Number(!!b.s.demo) - Number(!!a.s.demo) || a.i - b.i),
     [sectors, dirs],
   );
 
@@ -52,7 +69,7 @@ export default function ScenariosExplorer() {
                 onClick={() => toggle(sectors, setSectors, s)}
                 aria-pressed={on}
                 className={
-                  "rounded-full border px-3 py-1.5 text-[12.5px] transition-colors " +
+                  "rounded-full border px-3 py-1.5 text-[13px] transition-colors " +
                   (on
                     ? "border-[var(--color-ink)] bg-[var(--color-ink)] text-[var(--color-paper)]"
                     : "border-[var(--color-line)] text-[var(--color-ink)]/70 hover:border-[var(--color-ink)]/40")
@@ -65,7 +82,7 @@ export default function ScenariosExplorer() {
         </div>
 
         <div className="flex flex-wrap items-baseline gap-2">
-          <span className="mr-2 font-mono text-[12px] text-[var(--color-mute)]">направление</span>
+          <span className="mr-2 font-mono text-[12px] text-[var(--color-mute)]">функция</span>
           {DIRECTIONS.map((d) => {
             const on = dirs.includes(d);
             return (
@@ -75,7 +92,7 @@ export default function ScenariosExplorer() {
                 onClick={() => toggle(dirs, setDirs, d)}
                 aria-pressed={on}
                 className={
-                  "rounded-full border px-3 py-1.5 text-[12.5px] transition-colors " +
+                  "rounded-full border px-3 py-1.5 text-[13px] transition-colors " +
                   (on
                     ? "border-[var(--color-acid-ink)] bg-[var(--color-acid-ink)] text-white"
                     : "border-[var(--color-line)] text-[var(--color-ink)]/70 hover:border-[var(--color-ink)]/40")
@@ -119,17 +136,23 @@ export default function ScenariosExplorer() {
             className="card flex cursor-pointer flex-col p-6 text-left transition-colors hover:border-[var(--color-ink)]/35"
           >
             <div className="flex items-baseline justify-between gap-3">
-              <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-[var(--color-mute)]">
+              <span className="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-[0.1em] text-[var(--color-mute)]">
                 {s.sector} · {s.direction}
+                {s.demo && (
+                  <span className="rounded-full bg-[var(--color-acid-ink)] px-2 py-0.5 font-mono text-[10px] normal-case tracking-normal text-white">
+                    демо
+                  </span>
+                )}
               </span>
               <span className="text-[12px] font-medium text-[var(--color-acid-ink)]">{s.pct}</span>
             </div>
             <h3 className="mt-2 text-[18px] font-semibold">{s.process}</h3>
-            <p className="mt-2 line-clamp-2 text-[13.5px] leading-relaxed text-[var(--color-mute)]">{s.pain}</p>
+            {s.role && <p className="mt-1 text-[12px] text-[var(--color-mute)]">для роли: {s.role}</p>}
+            <p className="mt-2 line-clamp-2 text-[14px] leading-relaxed text-[var(--color-mute)]">{s.pain}</p>
             <div className="mt-4 flex flex-wrap items-baseline gap-2">
-              <span className="text-[13.5px] text-[var(--color-mute)]">{s.from}</span>
+              <span className="text-[14px] text-[var(--color-mute)]">{s.from}</span>
               <span className="text-[12px] text-[var(--color-mute)]">→</span>
-              <span className="text-[26px] font-semibold leading-none text-[var(--color-acid-ink)]">{s.to}</span>
+              <span className="text-[24px] font-semibold leading-none text-[var(--color-acid-ink)]">{s.to}</span>
             </div>
             <div className="mt-2 text-[13px] font-medium">{s.gain}</div>
             <div className="mt-4 flex flex-wrap items-center gap-3">
@@ -142,7 +165,7 @@ export default function ScenariosExplorer() {
                   onClick={(e) => e.stopPropagation()}
                   className="rounded-full border border-[var(--color-acid-ink)] px-3 py-1 text-[12px] font-medium text-[var(--color-acid-ink)] transition-colors hover:bg-[var(--color-acid-ink)] hover:text-white"
                 >
-                  открыть прототип ↗
+                  открыть демо ↗
                 </a>
               )}
             </div>
@@ -151,7 +174,7 @@ export default function ScenariosExplorer() {
       </div>
 
       {list.length === 0 && (
-        <p className="mt-10 text-[13.5px] text-[var(--color-mute)]">Под такие фильтры сценариев нет, снимите один из них.</p>
+        <p className="mt-10 text-[14px] text-[var(--color-mute)]">Под такие фильтры сценариев нет, снимите один из них.</p>
       )}
 
       {active && (
@@ -168,7 +191,7 @@ export default function ScenariosExplorer() {
                 <span className="font-mono text-[12px] text-[var(--color-mute)]">
                   {active.sector} · {active.direction}
                 </span>
-                <h2 className="mt-2 text-[26px] font-semibold leading-tight">{active.process}</h2>
+                <h2 className="mt-2 text-[24px] font-semibold leading-tight">{active.process}</h2>
               </div>
               <button
                 type="button"
@@ -182,6 +205,21 @@ export default function ScenariosExplorer() {
 
             <p className="mt-4 max-w-[70ch] text-[14px] leading-relaxed text-[var(--color-mute)]">{active.pain}</p>
 
+            <div className="mt-4 grid gap-3 sm:grid-cols-2">
+              {active.role && (
+                <div className="border-l border-[var(--color-line)] pl-3">
+                  <div className="font-mono text-[11px] uppercase tracking-wide text-[var(--color-mute)]">кто этим живёт</div>
+                  <div className="mt-1 text-[13px]">{active.role}</div>
+                </div>
+              )}
+              {active.signal && (
+                <div className="border-l border-[var(--color-line)] pl-3">
+                  <div className="font-mono text-[11px] uppercase tracking-wide text-[var(--color-mute)]">признак, что пора</div>
+                  <div className="mt-1 text-[13px] text-[var(--color-mute)]">{active.signal}</div>
+                </div>
+              )}
+            </div>
+
             <div className="mt-5 flex flex-wrap items-baseline gap-3">
               <span className="text-[14px] text-[var(--color-mute)]">{active.from}</span>
               <span className="text-[13px] text-[var(--color-mute)]">→</span>
@@ -189,12 +227,14 @@ export default function ScenariosExplorer() {
               <span className="text-[13px] font-medium text-[var(--color-mute)]">{active.pct} · {active.gain}</span>
             </div>
 
-            <ScenarioTree anim={ANIM[open!]} theme={open! % 2 === 0 ? "dark" : "light"} index={open!} />
+            {active.graph ? (
+              <ScenarioGraph cfg={active.graph} />
+            ) : null}
 
             <div className="mt-6 grid gap-6 sm:grid-cols-2">
               <div>
                 <h3 className="font-mono text-[12px] text-[var(--color-mute)]">что делает агент</h3>
-                <p className="mt-2 text-[13.5px] leading-relaxed">{active.mech}</p>
+                <p className="mt-2 text-[14px] leading-relaxed">{active.mech}</p>
                 <ol className="mt-3 space-y-1.5">
                   {active.steps.map((st, k) => (
                     <li key={st} className="flex gap-3 text-[13px] leading-relaxed text-[var(--color-mute)]">
@@ -207,7 +247,7 @@ export default function ScenariosExplorer() {
               <div className="space-y-4">
                 <div>
                   <h3 className="font-mono text-[12px] text-[var(--color-mute)]">человек</h3>
-                  <p className="mt-2 text-[13.5px] leading-relaxed">{active.human}</p>
+                  <p className="mt-2 text-[14px] leading-relaxed">{active.human}</p>
                 </div>
                 <div>
                   <h3 className="font-mono text-[12px] text-[var(--color-mute)]">связи</h3>
@@ -220,18 +260,58 @@ export default function ScenariosExplorer() {
               </div>
             </div>
 
+            {active.demo?.ontology && (
+              <div className="mt-6 border-t border-[var(--color-line)] pt-5">
+                <h3 className="font-mono text-[12px] text-[var(--color-mute)]">онтология сценария</h3>
+                <p className="mt-2 max-w-[70ch] text-[13px] leading-relaxed text-[var(--color-mute)]">
+                  Сущности с типами и связи между ними — то, по чему агент идёт, когда разбирает задачу.
+                </p>
+                <div className="mt-3 flex flex-wrap gap-1.5">
+                  {active.demo.ontology.entities.map((e) => (
+                    <span key={e.name} className="border border-[var(--color-line)] px-2 py-1 text-[12px]">
+                      {e.name} <span className="text-[var(--color-mute)]">· {e.type}</span>
+                    </span>
+                  ))}
+                </div>
+                <div className="mt-4 grid gap-5 sm:grid-cols-2">
+                  <div>
+                    <h4 className="font-mono text-[11px] uppercase tracking-wide text-[var(--color-mute)]">связи</h4>
+                    <ul className="mt-2 space-y-1">
+                      {active.demo.ontology.links.map((l) => (
+                        <li key={l} className="flex gap-2 text-[13px] leading-relaxed text-[var(--color-mute)]">
+                          <span className="text-[var(--color-acid-ink)]">·</span>
+                          <span>{l}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div>
+                    <h4 className="font-mono text-[11px] uppercase tracking-wide text-[var(--color-mute)]">путь по дереву</h4>
+                    <ol className="mt-2 space-y-1">
+                      {active.demo.ontology.path.map((p, k) => (
+                        <li key={p} className="flex items-baseline gap-2 text-[13px] leading-relaxed">
+                          <span className="font-mono text-[11px] text-[var(--color-acid-ink)]">0{k + 1}</span>
+                          <span>{p}</span>
+                        </li>
+                      ))}
+                    </ol>
+                  </div>
+                </div>
+              </div>
+            )}
+
             {active.demo && (
               <div className="mt-6 rounded-xl border border-[var(--color-line)] p-4">
-                <h3 className="font-mono text-[12px] text-[var(--color-mute)]">живой прототип</h3>
-                <p className="mt-2 text-[13.5px] leading-relaxed">{active.demo.what}</p>
+                <h3 className="font-mono text-[12px] text-[var(--color-mute)]">живое демо</h3>
+                <p className="mt-2 text-[14px] leading-relaxed">{active.demo.what}</p>
                 <a
                   href={active.demo.url}
                   className="mt-3 inline-flex items-center rounded-full bg-[var(--color-acid-ink)] px-4 py-2 text-[13px] font-medium text-white"
                 >
-                  открыть прототип ↗
+                  открыть демо ↗
                 </a>
-                <p className="mt-2 text-[11.5px] text-[var(--color-mute)]">
-                  Демо-контур с синтетическими данными. Не внедрение, а показ логики работы.
+                <p className="mt-2 text-[12px] text-[var(--color-mute)]">
+                  Данные синтетические.
                 </p>
               </div>
             )}

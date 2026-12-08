@@ -7,8 +7,10 @@ import { ThemeToggle } from "./theme-toggle";
 
 const items = [
   { href: "/core", label: "Cortex Core" },
-  { href: "/solutions", label: "Решения" },
+  { href: "/solutions", label: "Услуги" },
   { href: "/scenarios", label: "Сценарии" },
+  { href: "/pilot", label: "Внедрение" },
+  { href: "/glossary", label: "Глоссарий" },
   { href: "/about", label: "Компания" },
 ];
 
@@ -20,7 +22,7 @@ export function SiteNav() {
       <div className="wrap flex h-16 items-center justify-between gap-6">
         <Link href="/" className="flex items-center gap-2.5">
           <CortexMark size={26} className="text-[var(--color-ink)]" />
-          <span className="text-[19px] font-semibold tracking-[-0.04em]">Cortex</span>
+          <span className="text-[20px] font-semibold tracking-[-0.04em]">Cortex</span>
           <span className="hidden font-mono text-[13px] text-[var(--color-mute)] sm:inline">
             cognitive core
           </span>
@@ -31,7 +33,7 @@ export function SiteNav() {
             <Link
               key={i.href}
               href={i.href}
-              className="whitespace-nowrap text-[13.5px] text-[var(--color-ink)]/80 transition-colors hover:text-[var(--color-ink)]"
+              className="whitespace-nowrap text-[14px] text-[var(--color-ink)]/80 transition-colors hover:text-[var(--color-ink)]"
             >
               {i.label}
             </Link>
@@ -40,14 +42,16 @@ export function SiteNav() {
 
         <div className="flex items-center gap-2">
           <ThemeToggle />
-          <Link href="/pilot" className="btn btn-primary hidden sm:inline-flex">
-            Обсудить пилот <span aria-hidden>→</span>
-          </Link>
+          <span className="hidden shrink-0 sm:block">
+            <Link href="/pilot" className="btn btn-primary">
+              Обсудить пилот <span aria-hidden>→</span>
+            </Link>
+          </span>
           <button
             aria-label="Меню"
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
-            className="flex h-11 w-11 items-center justify-center rounded-full border border-[var(--color-line)] md:hidden"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[var(--color-line)] md:hidden"
           >
             <span className="font-mono text-lg leading-none">{open ? "×" : "≡"}</span>
           </button>

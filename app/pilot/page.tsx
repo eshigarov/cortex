@@ -1,34 +1,15 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Пилот Cortex на ваших данных",
+  title: "Внедрение Cortex: прототип, пилот, масштабирование",
   description:
-    "Десять ваших вопросов, журнал решений. Что входит, что нужно от вас и как фиксируем условия.",
+    "Проекты разные по сложности. Идём поступательно: прототип, пилот, масштабирование по доменам и функциям.",
 };
-
-const included = [
-  {
-    t: "Граф на ваших данных",
-    d: "Сущности, связи, узлы без связей. Видно, чего в данных не хватает и где знания держатся на одном человеке.",
-  },
-  {
-    t: "Ответы на десять ваших вопросов",
-    d: "Список вы даёте до старта. Отметку «верно / неверно / не найдено» ставите вы. Не демо, проверка.",
-  },
-  {
-    t: "Замер",
-    d: "Время ответа на ваших запросах, доля вопросов с найденным ответом, места, где упёрлись в качество данных.",
-  },
-  {
-    t: "Письменный итог",
-    d: "Что работает, что доработать, что не получится. Даже если вывод, не идти.",
-  },
-];
 
 const need = [
   "Десять вопросов, на которые сейчас отвечают вручную или долго ищут ответ.",
   "Корпус документов: регламенты, проектная документация, переписка, справочники.",
-  "Один человек с вашей стороны, который знает, где лежат данные.",
+  "Один человек с вашей стороны, который знает, как у вас все устроено.",
   "Режим развёртывания: ваш контур или изолированная среда на время пилота.",
 ];
 
@@ -43,17 +24,31 @@ export default function PilotPage() {
   return (
     <>
       <section className="border-b border-[var(--color-line)]">
-        <div className="wrap grid gap-14 pb-20 pt-20 md:grid-cols-[1.05fr_0.95fr] md:pb-28 md:pt-28">
+        <div className="wrap grid gap-10 pb-12 pt-12 md:grid-cols-[1.05fr_0.95fr] md:pb-20 md:pt-20">
           <div>
-            <h1 className="display mt-5 max-w-[15ch]">Пилот на ваших данных</h1>
-            <p className="mt-8 max-w-[52ch] text-[16px] leading-relaxed text-[var(--color-ink)]/70">
-              Две недели. Загружаем корпус, собираем граф, отвечаем на десять ваших вопросов.
-              В конце, замеры, журнал решений и письменный итог.
+            <h1 className="display mt-5 max-w-[17ch]">С чего начинается внедрение</h1>
+            <p className="mt-8 max-w-[54ch] text-[16px] leading-relaxed text-[var(--color-ink)]/70">
+              Проекты бывают разные: где-то достаточно одного процесса, где-то нужен граф на несколько
+              доменов и функций. Поэтому идём поступательно и на каждом шаге фиксируем результат.
             </p>
-            <p className="mt-4 max-w-[52ch] text-[14px] leading-relaxed text-[var(--color-mute)]">
-              Это ранний продукт: завершённых внедрений у нас нет. Поэтому пилот короткий,
-              с фиксированной суммой, и итог пишем честно, включая то, что не получилось.
+            <p className="mt-4 max-w-[54ch] text-[14px] leading-relaxed text-[var(--color-mute)]">
+              Пилот — двухнедельный шаг этой лестницы: загружаем корпус, собираем граф, отвечаем
+              на десять ваших вопросов. В конце — замеры, журнал решений и письменный итог.
             </p>
+
+            <div className="mt-8 grid gap-px border border-[var(--color-line)] bg-[var(--color-line)] sm:grid-cols-3">
+              {[
+                ["01", "Прототип", "1–2 недели · один процесс"],
+                ["02", "Пилот", "2 недели · десять вопросов"],
+                ["03", "Масштабирование", "по доменам и функциям"],
+              ].map(([n, t, d]) => (
+                <div key={n} className="bg-[var(--color-surface)] p-4">
+                  <div className="font-mono text-[11px] text-[var(--color-mute)]">{n}</div>
+                  <div className="mt-1.5 text-[14px] font-semibold">{t}</div>
+                  <div className="mt-0.5 text-[12px] text-[var(--color-mute)]">{d}</div>
+                </div>
+              ))}
+            </div>
 
             <div className="mt-10 space-y-5 border-t border-[var(--color-line)] pt-6 text-[14px]">
               <div>
@@ -121,7 +116,7 @@ export default function PilotPage() {
             <button type="button" className="btn btn-primary mt-7 w-full justify-center">
               Отправить запрос <span aria-hidden>→</span>
             </button>
-            <p className="mt-3 text-[12.5px] leading-relaxed text-[var(--color-mute)]">
+            <p className="mt-3 text-[13px] leading-relaxed text-[var(--color-mute)]">
               Или напишите на{" "}
               <a href="mailto:hello@cortex.ai" className="underline">hello@cortex.ai</a>.
             </p>
@@ -129,20 +124,8 @@ export default function PilotPage() {
         </div>
       </section>
 
-      <section id="what" className="wrap py-20 md:py-24">
-        <h2 className="h2 mt-4 max-w-[24ch]">Что вы получите</h2>
-        <div className="mt-12 grid gap-6 md:grid-cols-2">
-          {included.map((i) => (
-            <div key={i.t} className="border border-[var(--color-line)] p-7">
-              <h3 className="text-[17px] font-semibold">{i.t}</h3>
-              <p className="mt-2 text-[13.5px] leading-relaxed text-[var(--color-mute)]">{i.d}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
       <section className="border-y border-[var(--color-line)] bg-white/40">
-        <div className="wrap grid gap-14 py-20 md:grid-cols-2 md:py-24">
+        <div className="wrap grid gap-10 py-12 md:grid-cols-2 md:py-14">
           <div>
             <h2 className="h2 mt-4">Что нужно с вашей стороны</h2>
             <ul className="mt-8 space-y-4">
@@ -168,36 +151,30 @@ export default function PilotPage() {
         </div>
       </section>
 
-      <section className="border-y border-[var(--color-line)] bg-white/40">
-        <div className="wrap py-20">
-          <h2 className="h2 mt-4 max-w-[22ch]">Что в пилот не входит</h2>
-          <div className="mt-10 grid gap-6 md:grid-cols-3">
+      <section className="wrap py-12">
+        <div className="border border-[var(--color-line)] p-7 md:p-9">
+          <div className="eyebrow">безопасность и данные</div>
+          <h2 className="h3 mt-4 max-w-[26ch]">Данные остаются у вас</h2>
+          <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {[
-              ["Дообучение моделей", "Пилот работает на готовой модели. Дообучение на ваших данных, отдельный проект."],
-              ["Запись в ваши системы", "Ядро читает источники. Запись и изменения в ERP, MES или ECM, отдельная интеграция."],
-              ["Промышленная нагрузка", "Пилот не рассчитан на круглосуточную нагрузку и гарантии по срокам реакции. Это следующий этап."],
+              ["Источники", "Файлы, таблицы, почта и системы заказчика. Доступ только на чтение."],
+              ["Ядро", "Онтология и граф в вашем контуре. Локальная модель, без внешних вызовов."],
+              ["Доступ", "Роли и мандаты на задачу. Права не расширяются по ходу работы."],
+              ["Журнал", "Вопрос, источники, цепочка вывода и действия. Всё воспроизводимо."],
             ].map(([t, d]) => (
-              <div key={t} className="border-t border-[var(--color-line)] pt-5">
-                <h3 className="text-[16px] font-semibold">{t}</h3>
-                <p className="mt-2 text-[13px] leading-relaxed text-[var(--color-mute)]">{d}</p>
+              <div key={t} className="border-t border-[var(--color-line)] pt-4">
+                <div className="text-[14px] font-semibold">{t}</div>
+                <p className="mt-1.5 text-[13px] leading-relaxed text-[var(--color-mute)]">{d}</p>
               </div>
             ))}
           </div>
+          <p className="mt-5 max-w-[70ch] text-[13px] leading-relaxed text-[var(--color-mute)]">
+            Ядро не заменяет СЗИ, DLP или SIEM и не даёт юридической силы: ответ — основание для решения, подпись и ответственность остаются за человеком.
+            Если прав на источник нет, ядро скажет, чего не хватает, вместо догадки.
+          </p>
         </div>
       </section>
 
-      <section className="wrap py-20">
-        <div className="border border-[var(--color-ink)] p-8 md:p-10">
-          <h2 className="h2">Стоимость и условия</h2>
-          <p className="mt-4 max-w-[60ch] text-[14.5px] leading-relaxed text-[var(--color-mute)]">
-            Сумма фиксированная и зависит от объёма корпуса и режима развёртывания.
-            Состав работ, сроки и стоимость фиксируем письменно до старта, без «уточним по ходу».
-          </p>
-          <a href="mailto:hello@cortex.ai" className="btn btn-primary mt-8">
-            Написать нам →
-          </a>
-        </div>
-      </section>
     </>
   );
 }
