@@ -46,10 +46,7 @@ export const GLOSSARY: GlossaryTerm[] = [
   {
     slug: "graf-znaniy",
     label: "Граф знаний",
-    patterns: [
-      "граф(?:а|у|ом|е|ы|ов|ам|ами|ах)? знаний",
-      "граф(?:а|у|ом|е|ы|ов|ам|ами|ах)?",
-    ],
+    patterns: ["граф(?:а|у|ом|е|ы|ов|ам|ами|ах)? знаний"],
   },
   {
     slug: "zhurnal-resheniy",
@@ -71,16 +68,26 @@ export const GLOSSARY: GlossaryTerm[] = [
   },
 ];
 
+/** Сейчас подчёркиваем только эти статьи (решение от 10.12). */
+export const ACTIVE_SLUGS = new Set([
+  "ontologiya",
+  "ontologiya-resheniy",
+  "provenans",
+  "graf-znaniy",
+]);
+
 /** Границы слова: не срабатываем внутри других слов и составных через дефис. */
 const LEFT = "(?<![\\p{L}\\p{N}_-])";
 const RIGHT = "(?![\\p{L}\\p{N}_-])";
 
 export function buildGlossaryRegex(): RegExp {
-  const parts = GLOSSARY.flatMap((t) => t.patterns).sort((a, b) => b.length - a.length);
+  const parts = GLOSSARY.filter((t) => ACTIVE_SLUGS.has(t.slug))
+    .flatMap((t) => t.patterns)
+    .sort((a, b) => b.length - a.length);
   return new RegExp(`${LEFT}(?:${parts.join("|")})${RIGHT}`, "giu");
 }
 
-const matchers = GLOSSARY.map((t) => ({
+const matchers = GLOSSARY.filter((t) => ACTIVE_SLUGS.has(t.slug)).map((t) => ({
   ...t,
   re: new RegExp(`^(?:${t.patterns.join("|")})$`, "iu"),
 }));
