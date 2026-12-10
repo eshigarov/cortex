@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 import { SiteNav } from "./site-nav";
 import { SiteFooter } from "./site-footer";
+import { GlossaryAutoLink } from "./glossary-autolink";
 
 export function SiteChrome({ children }: { children: React.ReactNode }) {
   const path = usePathname() || "";
@@ -11,7 +12,10 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
   return (
     <>
       <SiteNav />
-      <main>{children}</main>
+      <main>
+        {children}
+        <GlossaryAutoLink />
+      </main>
       <SiteFooter />
     </>
   );

@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { GLOSSARY } from "@/components/glossary-data";
 
 export const metadata: Metadata = {
   title: "Глоссарий Cortex: онтология, память, провенанс",
   description:
-    "Десять терминов, которыми описываем слой контекста и решений: онтология, агент, память, провенанс, мандат, журнал.",
+    "Одиннадцать терминов, которыми описываем слой контекста и решений: онтология, агент, память, провенанс, мандат, журнал.",
 };
 
 const terms = [
@@ -62,7 +63,7 @@ export default function GlossaryPage() {
           <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--color-mute)]">
             Словарь проекта
           </div>
-          <h1 className="display mt-4 max-w-[20ch]">Одиннадцать слов, чтобы говорить на одном языке</h1>
+          <h1 className="display mt-4 max-w-[20ch]">Чтобы говорить на одном языке</h1>
           <p className="mt-7 max-w-[62ch] text-[16px] leading-relaxed text-[var(--color-ink)]/70">
             Рынок называет это context platform или company brain. Мы пользуемся точными словами:
             онтология, память, провенанс. Ниже — короткие определения, чтобы с нами можно было
@@ -74,7 +75,11 @@ export default function GlossaryPage() {
       <section className="wrap py-10 md:py-14">
         <dl className="grid gap-px border border-[var(--color-line)] bg-[var(--color-line)] md:grid-cols-2">
           {terms.map((x, i) => (
-            <div key={x.t} className="bg-[var(--color-surface)] p-6 md:p-7">
+            <div
+              key={x.t}
+              id={GLOSSARY.find((g) => g.label === x.t)?.slug}
+              className="gloss-term bg-[var(--color-surface)] p-6 md:p-7"
+            >
               <div className="flex items-baseline gap-3">
                 <span className="font-mono text-[11px] text-[var(--color-mute)]">
                   {String(i + 1).padStart(2, "0")}
