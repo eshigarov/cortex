@@ -21,7 +21,7 @@ export const GLOSSARY: GlossaryTerm[] = [
   {
     slug: "agent",
     label: "Агент",
-    patterns: ["агент(?:а|у|ом|е|ы|ов|ам|ами|ах)?"],
+    patterns: ["ии-агент(?:а|у|ом|е|ы|ов|ам|ами|ах)?", "агент(?:а|у|ом|е|ы|ов|ам|ами|ах)?"],
   },
   {
     slug: "mandat",
