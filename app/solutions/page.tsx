@@ -1,5 +1,13 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { AutomationFlow, ReengFlow } from "@/components/pipe-anim";
+
+export const metadata: Metadata = {
+  title: "Услуги Cortex: автоматизация, реинжиниринг ПО, аудит эффективности",
+  description:
+    "Три услуги: автоматизация ручной работы с данными, реинжиниринг legacy-систем и аудит потерь с расчётом в часах и деньгах.",
+  alternates: { canonical: (process.env.NEXT_PUBLIC_SITE_URL || "https://eshigarov.github.io/cortex-v2").replace(/\/$/, "") + "/solutions/" },
+};
 
 type Service = {
   n: string;
@@ -13,6 +21,7 @@ type Service = {
   input: string[];
   output: string[];
   roles: string[];
+  sub?: { eyebrow: string; title: string; lead: string; problem: string; what: string; result: string };
 };
 
 const services: Service[] = [
@@ -41,9 +50,9 @@ const services: Service[] = [
     n: "02",
     slug: "reengineering",
     title: "Реинжиниринг ПО",
-    lead: "Старая legacy-система — тот же функционал на новом стеке",
+    lead: "От старого ПО к тому же функционалу на новом стеке",
     problem:
-      "Процесс держится на legacy-системе. Логика нигде не описана, документация устарела, а человек, который её понимал, ушёл. Любое изменение — риск.",
+      "Систему, на которой держится процесс, может оставить вендор, поддержка — закончиться, а документация уже устарела. Логику никто не опишет, кроме тех, кто ещё помнит. Любое изменение — риск.",
     what:
       "Восстанавливаем фактическую модель системы по данным и поведению: сущности, правила, состояния, расхождения с документацией. Дальше — либо готовим замену, либо собираем новую систему на новом стеке и переносим функционал по частям.",
     result:
@@ -59,6 +68,17 @@ const services: Service[] = [
     input: ["доступ к данным и журналам", "документация (если есть)", "интервью с владельцем", "исторические выгрузки"],
     output: ["модель сущностей и правил", "отчёт о расхождениях", "план переноса", "критерии приёмки"],
     roles: ["владелец системы", "архитектор", "наш аналитик данных", "подрядчик замены"],
+    sub: {
+      eyebrow: "если вендор ушёл",
+      title: "Зарубежное ПО больше не обновляется",
+      lead: "Значит, нужно точно знать, как оно устроено, прежде чем что-то менять.",
+      problem:
+        "Система работает, но её никто не развивает: поставщик ушёл с рынка или закрыл продукт. Обновления не выходят, ошибки не исправляют, новые требования некому ставить. Документация отстала, логику помнят два-три человека, и каждый сбой — это поиск того, кто ещё понимает, как оно устроено.",
+      what:
+        "Описываем систему такой, какая она есть: сущности, правила, состояния, расхождения с документацией. Дальше — план: что переносим первым, что можно оставить, где сверяем результат на старых данных.",
+      result:
+        "Модель системы, список расхождений и план переноса. Пока идёт перенос, старая система продолжает работать — её не выключают целиком.",
+    },
   },
   {
     n: "03",
@@ -150,6 +170,27 @@ function ServiceBlock({ s, anim }: { s: Service; anim?: "automation" | "reeng" }
           </div>
         </div>
       </div>
+
+      {s.sub && (
+        <div id="s-vendor" className="scroll-mt-24 border-t border-[var(--color-line)] p-8 md:p-10">
+          <div className="eyebrow">{s.sub.eyebrow}</div>
+          <h3 className="h3 mt-3">{s.sub.title}</h3>
+          <p className="mt-2 max-w-[52ch] text-[15px] font-medium text-[var(--color-ink)]/75">{s.sub.lead}</p>
+          <p className="mt-6 max-w-[62ch] text-[14px] leading-relaxed text-[var(--color-mute)]">{s.sub.problem}</p>
+          <div className="mt-8 grid gap-5 border-t border-[var(--color-line)] pt-6 sm:grid-cols-3">
+            {[["что делаем", s.sub.what], ["результат", s.sub.result]].map(([k, v]) => (
+              <div key={k}>
+                <div className="eyebrow mb-2">{k}</div>
+                <p className="text-[13px] leading-relaxed text-[var(--color-ink)]/80">{v}</p>
+              </div>
+            ))}
+            <div>
+              <div className="eyebrow mb-2">порядок работы</div>
+              <p className="text-[13px] leading-relaxed text-[var(--color-ink)]/80">Тот же, что и в реинжиниринге: снять поведение, собрать модель и правила, сверить с документацией, составить план переноса.</p>
+            </div>
+          </div>
+        </div>
+      )}
     </article>
   );
 }
@@ -159,8 +200,8 @@ export default function SolutionsPage() {
     <>
       <section className="border-b border-[var(--color-line)]">
         <div className="wrap pb-16 pt-24 md:pb-20 md:pt-16">
-          <h1 className="display mt-5 max-w-[22ch]">Автоматизация, реинжиниринг и аудит потерь</h1>
-          <p className="mt-8 max-w-[62ch] text-[16px] leading-relaxed text-[var(--color-ink)]/75">
+          <h1 className="display mt-5">Автоматизация процессов, реинжиниринг ПО и аудит потерь</h1>
+          <p className="mt-8 text-[16px] leading-relaxed text-[var(--color-ink)]/75">
             <strong className="font-semibold">Автоматизация</strong> —
             когда ручную работу с данными (поиск ответов, сводки, заявки) пора переводить на агентов и ядро Cortex.{" "}
             <strong className="font-semibold">Реинжиниринг</strong> — когда старая система мешает меняться и нужно восстановить её логику,
@@ -170,21 +211,19 @@ export default function SolutionsPage() {
 
           <div className="mt-10 grid gap-px border border-[var(--color-line)] bg-[var(--color-line)] sm:grid-cols-3">
             {[
-              ["01", "Автоматизация", "ручная работа → агенты", "#s-automation"],
-              ["02", "Реинжиниринг ПО", "чёрный ящик → модель", "#s-reengineering"],
-              ["03", "Аудит эффективности", "неясно → приоритеты", "#s-efficiency"],
+              ["01", "Автоматизация", "Знания и решения переходят в систему: ядро на ваших данных, граф связей, агенты в рабочих задачах.", "#s-automation"],
+              ["02", "Реинжиниринг ПО", "От старого ПО к тому же функционалу на новом стеке: модель, правила, перенос по частям.", "#s-reengineering"],
+              ["03", "Аудит эффективности", "Сначала считаем потери, потом автоматизируем: карта процесса, потери в часах и деньгах, ТЗ.", "#s-efficiency"],
             ].map(([n, t, d, href]) => (
               <a key={n} href={href} className="group bg-[var(--color-surface)] p-5 transition-colors hover:bg-[var(--color-paper)]">
                 <div className="font-mono text-[11px] text-[var(--color-mute)]">{n}</div>
                 <div className="mt-2 text-[15px] font-semibold group-hover:text-[var(--color-acid-ink)]">{t}</div>
-                <div className="mt-1 text-[13px] text-[var(--color-mute)]">{d}</div>
+                <div className="mt-1 text-[13px] leading-relaxed text-[var(--color-mute)]">{d}</div>
+                <div className="mt-2 text-[13px] text-[var(--color-ink)]/70 group-hover:text-[var(--color-acid-ink)]">Подробнее →</div>
               </a>
             ))}
           </div>
 
-          <p className="mt-5 font-mono text-[12px] text-[var(--color-mute)]">
-            Начать можно с любой услуги. Чаще всего — с аудита или пилота на одном процессе.
-          </p>
         </div>
       </section>
 
